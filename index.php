@@ -6,14 +6,14 @@ require_once __DIR__ . '/lib.php';
 $me = chai_identity() ?: nkmrauth_require();   // ログイン必須（未ログインは auth.nkmr.io へ）
 $state = tier_state($me['email']);
 $logout = nkmrauth_logout_url();
-$ver = 59;                            // ★アプリ版。反映のたびに +1（cache-bust＆画面表示の単一の源）
+$ver = 60;                            // ★アプリ版。反映のたびに +1（cache-bust＆画面表示の単一の源）
 ?><!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>chai — 中村研 AI チャット</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8D%B5%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1">
 <link rel="stylesheet" href="/assets/styles.css?v=<?= $ver ?>">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <!-- PWA（ホーム追加でアプリ化） -->
@@ -23,14 +23,14 @@ $ver = 59;                            // ★アプリ版。反映のたびに +1
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="chai">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=1">
 </head>
 <body class="<?= (($_GET['embed'] ?? '') === '1') ? 'embed' : '' ?>">
 <div id="app" class="app" aria-busy="true">
   <!-- サイドバー -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-head">
-      <div class="brand">🍵 chai</div>
+      <div class="brand"><img class="lab-ico" src="/icon-192.png?v=1" alt="">chai</div>
       <button class="btn-new" id="btnNew" title="新しいチャット">＋ 新しいチャット</button>
       <button class="btn-stock" id="btnStock" title="ストック（切り抜き保存）">⭐ ストック</button>
     </div>
@@ -56,7 +56,7 @@ $ver = 59;                            // ★アプリ版。反映のたびに +1
   <main class="main">
     <header class="topbar">
       <button class="hamburger" id="btnMenu" aria-label="メニュー">☰</button>
-      <div class="topbar-title" id="topbarTitle">🍵 chai</div>
+      <div class="topbar-title" id="topbarTitle"><img class="lab-ico" src="/icon-192.png?v=1" alt="">chai</div>
       <button class="btn-speed" id="btnSpeed" title="表示のしかたを切り替え"></button>
       <button class="btn-plan" id="btnPlan">プラン</button>
     </header>

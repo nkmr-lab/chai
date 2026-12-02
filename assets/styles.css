@@ -463,3 +463,6 @@ body.embed .btn-send{width:auto;height:auto;border-radius:6px;padding:5px 12px;f
 body.embed .btn-send.stopping{background:#e01e5a}
 body.embed .comp-btn{width:28px;height:28px;border:none;background:none;border-radius:6px;font-size:15px;color:#616061}
 body.embed .comp-btn:hover{background:#f0f0f0}
+
+/* 研究室共通アイコン(C:\Dropbox\Programs\Claude\lab-icons)。ヘッダの名前の左に置く */
+.lab-ico{display:inline-block;width:1.35em;height:1.35em;border-radius:22%;vertical-align:-0.3em;margin-right:.35em}

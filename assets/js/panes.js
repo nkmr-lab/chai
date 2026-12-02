@@ -41,7 +41,8 @@ export function renderPanes() {
   ids.forEach((id) => { const p = createPane(id); panes.push(p); panesEl.appendChild(p.el); p.load(); });
   if (S.activeTab >= ids.length) S.activeTab = 0;
   setActive(S.activeTab);
-  topbarTitle.textContent = '🍵 chai';   // 上部は固定（会話タイトルはペイン側に表示）
+  // 上部は固定（会話タイトルはペイン側に表示）。アイコンは index.php に書いた研究室共通アイコンのまま触らない
+  //   (textContent で上書きすると <img> が消えて文字だけになる)
   if (panes[S.activeTab]) panes[S.activeTab].focus();
   tellParent({ type: 'chai:conv', id: S.cur });   // 並べている親に「いまこの会話」と伝える
 }
